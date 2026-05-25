@@ -7,86 +7,81 @@ import java.util.function.*;
  *  Options for configuring a new {@link ActorExecutor} instance.
  */
 public final class ExecutorOptions {
-  private static final int PROCESSOR_COUNT = Runtime.getRuntime().availableProcessors();
-  
-  private int parallelism = PROCESSOR_COUNT;
-  
-  private Function<Integer, ExecutorService> executorFactory = Executors::newWorkStealingPool;
-  
-  private int actorBias = 1;
-  
-  private AgentListener agentListener = NopAgentListener.getInstance();
-  
-  private boolean allowNonLinearTasks = true;
 
-  public int getParallelism() {
-    return parallelism;
-  }
+    private static final int PROCESSOR_COUNT = Runtime.getRuntime().availableProcessors();
 
-  public void setParallelism(int parallelism) {
-    this.parallelism = parallelism;
-  }
+    private int parallelism = PROCESSOR_COUNT;
 
-  public ExecutorOptions withParallelism(int parallelism) {
-    setParallelism(parallelism);
-    return this;
-  }
+    private Function<Integer, ExecutorService> executorFactory = Executors::newWorkStealingPool;
 
-  public Function<Integer, ExecutorService> getExecutorFactory() {
-    return executorFactory;
-  }
+    private int actorBias = 1;
 
-  public void setExecutorFactory(Function<Integer, ExecutorService> executorFactory) {
-    this.executorFactory = executorFactory;
-  }
-  
-  public ExecutorOptions withExecutorFactory(Function<Integer, ExecutorService> executorFactory) {
-    setExecutorFactory(executorFactory);
-    return this;
-  }
+    private AgentListener agentListener = NopAgentListener.getInstance();
 
-  public int getActorBias() {
-    return actorBias;
-  }
+    private boolean allowNonLinearTasks = true;
 
-  public void setActorBias(int actorBias) {
-    this.actorBias = actorBias;
-  }
-  
-  public ExecutorOptions withActorBias(int actorBias) {
-    setActorBias(actorBias);
-    return this;
-  }
-  
-  public AgentListener getAgentListener() {
-    return agentListener;
-  }
+    public int getParallelism() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void setAgentListener(AgentListener agentListener) {
-    this.agentListener = agentListener;
-  }
+    public void setParallelism(int parallelism) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public ExecutorOptions withAgentListener(AgentListener agentListener) {
-    setAgentListener(agentListener);
-    return this;
-  }
-  
-  public boolean isAllowNonLinearTasks() {
-    return allowNonLinearTasks;
-  }
+    public ExecutorOptions withParallelism(int parallelism) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void setAllowNonLinearTasks(boolean allowNonLinearTasks) {
-    this.allowNonLinearTasks = allowNonLinearTasks;
-  }
-  
-  public ExecutorOptions withAllowNonLinearTasks(boolean allowNonLinearTasks) {
-    setAllowNonLinearTasks(allowNonLinearTasks);
-    return this;
-  }
+    public Function<Integer, ExecutorService> getExecutorFactory() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return ExecutorOptions.class.getSimpleName() + " [parallelism=" + parallelism + ", executorFactory=" + executorFactory + 
-        ", actorBias="  + actorBias + ", agentListener=" + agentListener + ", allowNonLinearTasks=" + allowNonLinearTasks + "]";
-  }
+    public void setExecutorFactory(Function<Integer, ExecutorService> executorFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ExecutorOptions withExecutorFactory(Function<Integer, ExecutorService> executorFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getActorBias() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setActorBias(int actorBias) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ExecutorOptions withActorBias(int actorBias) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public AgentListener getAgentListener() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setAgentListener(AgentListener agentListener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ExecutorOptions withAgentListener(AgentListener agentListener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isAllowNonLinearTasks() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setAllowNonLinearTasks(boolean allowNonLinearTasks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ExecutorOptions withAllowNonLinearTasks(boolean allowNonLinearTasks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

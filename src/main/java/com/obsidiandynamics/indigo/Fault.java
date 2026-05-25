@@ -1,33 +1,34 @@
 package com.obsidiandynamics.indigo;
 
 public final class Fault implements Signal {
-  private final FaultType type;
-  
-  private final Message originalMessage;
-  
-  private final Object reason;
 
-  Fault(FaultType type, Message originalMessage, Object reason) {
-    this.type = type;
-    this.originalMessage = originalMessage;
-    this.reason = reason;
-  }
+    private final FaultType type;
 
-  public FaultType getType() {
-    return type;
-  }
+    private final Message originalMessage;
 
-  public Message getOriginalMessage() {
-    return originalMessage;
-  }
+    private final Object reason;
 
-  @SuppressWarnings("unchecked")
-  public <T> T getReason() {
-    return (T) reason;
-  }
+    Fault(FaultType type, Message originalMessage, Object reason) {
+        this.type = type;
+        this.originalMessage = originalMessage;
+        this.reason = reason;
+    }
 
-  @Override
-  public String toString() {
-    return "Fault [type=" + type + ", originalMessage=" + originalMessage + ", reason=" + reason + "]";
-  }
+    public FaultType getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Message getOriginalMessage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T> T getReason() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

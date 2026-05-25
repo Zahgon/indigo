@@ -3,86 +3,70 @@ package com.obsidiandynamics.indigo;
 import java.lang.ref.*;
 
 public final class ActorRef {
-  public static final String INGRESS = "_ingress";
-  public static final String EGRESS = "_egress";
-  
-  private final String role;
-  
-  private final String key;
-  
-  private volatile Reference<Activation> cachedActivation;
 
-  private ActorRef(String role, String key) {
-    this.role = role;
-    this.key = key;
-  }
+    public static final String INGRESS = "_ingress";
 
-  public String role() {
-    return role;
-  }
+    public static final String EGRESS = "_egress";
 
-  public String key() {
-    return key;
-  }
-  
-  public boolean isIngress() {
-    return role.equals(INGRESS);
-  }
-  
-  public String encode() {
-    return key != null ? encode(role) + ":" + encode(key) : encode(role);
-  }
-  
-  private static String encode(String str) {
-    return str.replace(":", "\\:");
-  }
+    private final String role;
 
-  @Override
-  public String toString() {
-    return "ActorRef [role=" + role + (key != null ? ", key=" + key : "") + "]";
-  }
+    private final String key;
 
-  @Override
-  public int hashCode() {
-    final int prime = 31;
-    int result = 1;
-    result = prime * result + role.hashCode();
-    result = prime * result + ((key == null) ? 0 : key.hashCode());
-    return result;
-  }
+    private volatile Reference<Activation> cachedActivation;
 
-  @Override
-  public boolean equals(Object obj) {
-    if (this == obj)
-      return true;
-    if (obj == null)
-      return false;
-    if (getClass() != obj.getClass())
-      return false;
-    ActorRef other = (ActorRef) obj;
-    if (key == null) {
-      if (other.key != null)
-        return false;
-    } else if (!key.equals(other.key))
-      return false;
-    if (!role.equals(other.role))
-      return false;
-    return true;
-  }
-  
-  Activation getCachedActivation() {
-    return cachedActivation != null ? cachedActivation.get() : null;
-  }
+    private ActorRef(String role, String key) {
+        this.role = role;
+        this.key = key;
+    }
 
-  void setCachedActivation(Activation cachedActivation) {
-    this.cachedActivation = new WeakReference<>(cachedActivation);
-  }
+    public String role() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static ActorRef of(String role) {
-    return new ActorRef(role, null);
-  }
-  
-  public static ActorRef of(String role, String key) {
-    return new ActorRef(role, key);
-  }
+    public String key() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isIngress() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String encode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static String encode(String str) {
+        return str.replace(":", "\\:");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    Activation getCachedActivation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    void setCachedActivation(Activation cachedActivation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static ActorRef of(String role) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static ActorRef of(String role, String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

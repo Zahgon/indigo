@@ -3,106 +3,91 @@ package com.obsidiandynamics.indigo.util;
 import java.util.concurrent.atomic.*;
 
 public interface Integral64 {
-  final class Sum {
-    private long value;
-    private boolean certain;
-    
-    public long get() {
-      return value;
-    }
-    
-    public void set(long value) {
-      this.value = value;
-    }
-    
-    public boolean isCertain() {
-      return certain;
-    }
-    
-    public void setCertain(boolean certain) {
-      this.certain = certain;
-    }
-    
-    public Sum certain(long value) {
-      this.value = value;
-      certain = true;
-      return this;
-    }
-    
-    public Sum uncertain(long value) {
-      this.value = value;
-      certain = false;
-      return this;
+
+    final class Sum {
+
+        private long value;
+
+        private boolean certain;
+
+        public long get() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public void set(long value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public boolean isCertain() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public void setCertain(boolean certain) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public Sum certain(long value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public Sum uncertain(long value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public String toString() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 
-    @Override
-    public String toString() {
-      return "Sum [value=" + value + ", certain=" + certain + "]";
-    }
-  }
-  
-  void add(long amount);
-  
-  Sum sum(Sum sum);
-  
-  default Sum sumCertain(Sum sum) {
-    for (;;) {
-      sum(sum);
-      if (sum.certain) {
-        return sum;
-      } else {
-        Thread.yield();
-      }
-    }
-  }
-  
-  default long sumCertain() {
-    return sumCertain(new Sum()).value;
-  }
-  
-  final class TripleStriped implements Integral64 {
-    private final LongAdder intents = new LongAdder();
-    private final LongAdder completes = new LongAdder();
-    private final LongAdder value = new LongAdder();
-    
-    @Override
-    public void add(long amount) {
-      intents.increment();
-      value.add(amount);
-      completes.increment();
+    void add(long amount);
+
+    Sum sum(Sum sum);
+
+    default Sum sumCertain(Sum sum) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override
-    public Sum sum(Sum sum) {
-      final long intentsBefore = intents.sum();
-      final long completesBefore = completes.sum();
-      sum.set(value.sum());
-      if (intentsBefore == completesBefore) {
-        final long intentsAfter = intents.sum();
-        sum.setCertain(intentsBefore == intentsAfter);
-      } else {
-        sum.setCertain(false);
-      }
-      return sum;
-    }
-  }
-  
-  final class Atomic implements Integral64 {
-    private final AtomicLong value = new AtomicLong();
-
-    @Override
-    public void add(long amount) {
-      value.addAndGet(amount);
+    default long sumCertain() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override
-    public Sum sum(Sum sum) {
-      return sum.certain(value.get());
+    final class TripleStriped implements Integral64 {
+
+        private final LongAdder intents = new LongAdder();
+
+        private final LongAdder completes = new LongAdder();
+
+        private final LongAdder value = new LongAdder();
+
+        @Override
+        public void add(long amount) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public Sum sum(Sum sum) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-    
-    @Override
-    public long sumCertain() {
-      return value.get();
+
+    final class Atomic implements Integral64 {
+
+        private final AtomicLong value = new AtomicLong();
+
+        @Override
+        public void add(long amount) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public Sum sum(Sum sum) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public long sumCertain() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-  }
 }
